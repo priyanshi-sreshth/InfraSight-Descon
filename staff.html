@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraSight | Staff Portal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="brand-header">
+        <div class="header-inner">
+            <a class="brand-name" href="index.html">InfraSight</a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#home">Home</a>
+                <a href="/#report">Report a Defect</a>
+                <a href="/#track">Track Complaints</a>
+                <a href="/staff.html" class="nav-staff" aria-current="page">Staff Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section" id="staff-page">
+        <div class="container">
+            <div class="page-title-row">
+                <h1 class="page-title">Staff Portal</h1>
+                <button type="button" id="reset-demo" class="btn btn-secondary btn-small">Reset demo data</button>
+            </div>
+
+            <!-- DASHBOARD -->
+            <section aria-labelledby="summary-heading">
+                <h2 id="summary-heading" class="visually-hidden">Complaint summary</h2>
+                <div class="cards">
+                    <div class="summary-card card-total">
+                        <span class="card-label">Total complaints</span>
+                        <span class="card-number" id="count-total">0</span>
+                    </div>
+                    <div class="summary-card card-pending">
+                        <span class="card-label">Pending</span>
+                        <span class="card-number" id="count-pending">0</span>
+                    </div>
+                    <div class="summary-card card-progress">
+                        <span class="card-label">In Progress</span>
+                        <span class="card-number" id="count-progress">0</span>
+                    </div>
+                    <div class="summary-card card-resolved">
+                        <span class="card-label">Resolved</span>
+                        <span class="card-number" id="count-resolved">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTERS -->
+            <section aria-labelledby="manage-heading" class="manage">
+                <h2 id="manage-heading">Manage Complaints</h2>
+
+                <div class="toolbar toolbar-wide">
+                    <div class="form-group">
+                        <label for="staff-search">Search</label>
+                        <input type="text" id="staff-search" placeholder="ID, location or description" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-category">Category</label>
+                        <select id="staff-category">
+                            <option value="">All categories</option>
+                            <option value="Structural">Structural</option>
+                            <option value="Functional">Functional</option>
+                            <option value="Performance">Performance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-priority">Priority</label>
+                        <select id="staff-priority">
+                            <option value="">All priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-status">Status</label>
+                        <select id="staff-status">
+                            <option value="">All statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="form-group toolbar-btn">
+                        <button type="button" id="staff-clear" class="btn btn-secondary">Clear filters</button>
+                    </div>
+                </div>
+
+                <p id="staff-count" class="result-count" aria-live="polite"></p>
+
+                <div class="staff-layout">
+                    <div class="staff-list-col">
+                        <div class="table-wrap">
+                            <table class="data-table" id="staff-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Defect</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Priority</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-body"></tbody>
+                            </table>
+                        </div>
+                        <p id="staff-empty" class="empty-state" hidden>No complaints match your filters. Try clearing them.</p>
+                    </div>
+
+                    <!-- DETAIL -->
+                    <aside id="detail-panel" class="detail-panel" aria-labelledby="detail-heading" tabindex="-1">
+                        <h3 id="detail-heading">Complaint details</h3>
+                        <p id="detail-placeholder" class="empty-state">Select "View" on a complaint to see its details.</p>
+                        <div id="detail-content" hidden>
+                            <dl class="detail-list">
+                                <dt>ID</dt><dd id="d-id"></dd>
+                                <dt>Reported by</dt><dd id="d-name"></dd>
+                                <dt>Date</dt><dd id="d-date"></dd>
+                                <dt>Defect</dt><dd id="d-defect"></dd>
+                                <dt>Category</dt><dd id="d-category"></dd>
+                                <dt>Priority</dt><dd id="d-priority"></dd>
+                                <dt>Status</dt><dd id="d-status"></dd>
+                                <dt>Location</dt><dd id="d-location"></dd>
+                                <dt>Description</dt><dd id="d-description"></dd>
+                            </dl>
+                            <figure class="detail-image">
+                                <img id="d-image" alt="" hidden>
+                                <p id="d-no-image" class="no-image">No image available for this complaint.</p>
+                            </figure>
+
+                            <div class="form-group status-update">
+                                <label for="d-status-select">Update status</label>
+                                <select id="d-status-select">
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                                <button type="button" id="d-save" class="btn btn-primary">Save status</button>
+                                <p id="d-feedback" class="feedback" role="status"></p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>InfraSight &middot; Frontend prototype. Data is stored in this browser only; priorities and categories are sample values, not AI predictions.</p>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

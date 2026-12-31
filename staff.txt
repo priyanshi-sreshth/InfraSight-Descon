@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraSight | User Portal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="brand-header">
+        <div class="header-inner">
+            <a class="brand-name" href="index.html">InfraSight</a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#home">Home</a>
+                <a href="/#report">Report a Defect</a>
+                <a href="/#track">Track Complaints</a>
+                <a href="/staff.html" class="nav-staff">Staff Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Report. Track. Resolve.</h1>
+                <p class="hero-text">
+                    InfraSight connects people who notice infrastructure problems on campus with the
+                    maintenance staff who fix them. Submit a complaint with a photo and location,
+                    follow its progress, and let staff manage every report in one place.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#report">Report a Defect</a>
+                    <a class="btn btn-secondary" href="#track">Track a Complaint</a>
+                    <a class="btn btn-secondary" href="/staff.html">Open Staff Portal</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT FORM -->
+        <section id="report" class="section">
+            <div class="container narrow">
+                <div class="form-card">
+                    <h2>Report an Infrastructure Defect</h2>
+                    <p class="required-note"><span class="req" aria-hidden="true">*</span> marks a required field.</p>
+
+                    <form id="complaint-form" action="#" method="post" novalidate>
+                        <div class="form-group">
+                            <label for="name">Your Name <span class="req" aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" autocomplete="name"
+                                   aria-required="true" aria-describedby="name-error">
+                            <p class="field-error" id="name-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location <span class="req" aria-hidden="true">*</span></label>
+                            <input type="text" id="location" name="location" placeholder="e.g. Block B, 2nd floor corridor"
+                                   aria-required="true" aria-describedby="location-error">
+                            <p class="field-error" id="location-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="defect-type">Defect Type <span class="req" aria-hidden="true">*</span></label>
+                            <select id="defect-type" name="defect_type" aria-required="true" aria-describedby="defect-error">
+                                <option value="" selected>Select defect</option>
+                                <option value="Spalling">Spalling</option>
+                                <option value="Stagnant water">Stagnant water</option>
+                                <option value="Paint peeling">Paint peeling</option>
+                                <option value="Cracked tiles">Cracked tiles</option>
+                            </select>
+                            <p class="field-error" id="defect-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description <span class="req" aria-hidden="true">*</span></label>
+                            <textarea id="description" name="description" rows="4"
+                                      aria-required="true" aria-describedby="description-error"></textarea>
+                            <p class="field-error" id="description-error" role="alert"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="defect-photo">Upload Defect Photo <span class="optional">(optional, images only)</span></label>
+                            <input type="file" id="defect-photo" name="defect_photo" accept="image/*"
+                                   aria-describedby="photo-error">
+                            <p class="field-error" id="photo-error" role="alert"></p>
+                            <div id="photo-preview" class="photo-preview" hidden>
+                                <img id="photo-preview-img" alt="Preview of the selected defect photo">
+                                <button type="button" id="remove-photo" class="btn btn-small btn-secondary">Remove photo</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" id="submit-btn">Submit Complaint</button>
+                        </div>
+                    </form>
+
+                    <div id="confirmation" class="confirmation" role="status" tabindex="-1" hidden>
+                        <h3>Complaint submitted</h3>
+                        <p>Your complaint ID is <strong id="confirm-id" class="complaint-id"></strong>.</p>
+                        <p>Keep this ID to track your complaint below. Its status is <span class="badge status-pending">Pending</span>.</p>
+                        <div class="confirm-actions">
+                            <a class="btn btn-primary btn-small" href="#track" id="go-track">Track this complaint</a>
+                            <button type="button" id="new-complaint" class="btn btn-secondary btn-small">Report another defect</button>
+                        </div>
+                    </div>
+
+                    <p class="disclaimer-note">
+                        Note: Submitted photographs are used for preliminary defect screening.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACKING -->
+        <section id="track" class="section section-alt">
+            <div class="container">
+                <h2>Track Complaints</h2>
+                <p class="section-intro">Search by complaint ID or filter by status. Updates made by staff appear here.</p>
+
+                <div class="toolbar">
+                    <div class="form-group">
+                        <label for="track-search">Search by ID</label>
+                        <input type="text" id="track-search" placeholder="e.g. INF-101" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="track-status">Status</label>
+                        <select id="track-status">
+                            <option value="">All statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="form-group toolbar-btn">
+                        <button type="button" id="track-clear" class="btn btn-secondary">Clear filters</button>
+                    </div>
+                </div>
+
+                <p id="track-count" class="result-count" aria-live="polite"></p>
+
+                <div class="table-wrap">
+                    <table class="data-table" id="track-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Defect</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Priority</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="track-body"></tbody>
+                    </table>
+                </div>
+                <p id="track-empty" class="empty-state" hidden>No complaints match your search. Try a different ID or clear the filters.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>InfraSight &middot; Frontend prototype. Data is stored in SQLite via Flask backend; defect analysis is a demo/placeholder, not AI.</p>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
